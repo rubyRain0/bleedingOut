@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://4moum3t7bnxq"]
+
+[ext_resource type="Texture2D" uid="uid://bxvuregxgx2dr" path="res://icon.svg" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://c7fhpja1ykxan" path="res://bullet.gd" id="1_v8qja"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_axdb7"]
+radius = 13.0
+
+[node name="Bullet" type="Area2D" unique_id=395444983]
+script = ExtResource("1_v8qja")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=393282524]
+modulate = Color(0.5529894, 0.062170595, 3.85046e-07, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_v7oki")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=471955260]
+shape = SubResource("CircleShape2D_axdb7")

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dsr6r302oa1kv"]
+
+[ext_resource type="Script" uid="uid://cnntiuohq4xlf" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://bxvuregxgx2dr" path="res://icon.svg" id="2_i3pqv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axdb7"]
+size = Vector2(126.5, 127)
+
+[node name="Player" type="CharacterBody2D" unique_id=18068788]
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=768954389]
+modulate = Color(0.4291978, 0.1230552, 0.114979275, 1)
+texture = ExtResource("2_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1911278730]
+shape = SubResource("RectangleShape2D_axdb7")
+
+[node name="AimPivot" type="Node2D" parent="." unique_id=530291022]
+
+[node name="Muzzle" type="Marker2D" parent="AimPivot" unique_id=337539834]
+position = Vector2(50, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1153963822]
+position_smoothing_enabled = true
+
+[node name="VisualLeft" type="ColorRect" parent="." unique_id=1913680469]
+offset_left = -121.0
+offset_top = -22.0
+offset_right = -80.0
+offset_bottom = 19.0
+color = Color(0.85814106, 0.85814106, 0.85814106, 0.5)
+
+[node name="VisualDown" type="ColorRect" parent="." unique_id=10699235]
+offset_left = -21.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 111.0
+color = Color(0.85814106, 0.85814106, 0.85814106, 0.5)
+
+[node name="VisualRight" type="ColorRect" parent="." unique_id=1179263144]
+offset_left = 77.0
+offset_top = -22.0
+offset_right = 118.0
+offset_bottom = 19.0
+color = Color(0.85814106, 0.85814106, 0.85814106, 0.5)
+
+[node name="VisualUp" type="ColorRect" parent="." unique_id=1815524682]
+offset_left = -21.0
+offset_top = -114.0
+offset_right = 20.0
+offset_bottom = -73.0
+color = Color(0.85814106, 0.85814106, 0.85814106, 0.5)

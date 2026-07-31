@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c1rmfjf3vlgs8"]
+
+[ext_resource type="Script" uid="uid://bjvj0cgx3vik1" path="res://blood_drop.gd" id="1_5np5i"]
+[ext_resource type="Texture2D" uid="uid://bxvuregxgx2dr" path="res://icon.svg" id="2_xlfbb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_axdb7"]
+radius = 19.104973
+
+[node name="BloodDrop" type="Area2D" unique_id=1229475913]
+script = ExtResource("1_5np5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1345461781]
+modulate = Color(0.7755558, 0.0396897, 0, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_xlfbb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=467311314]
+shape = SubResource("CircleShape2D_axdb7")
