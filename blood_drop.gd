@@ -8,5 +8,5 @@ func _on_body_entered(body):
 	# Если коснулся игрок (поверяем по имени или методу)
 	if body.name == "Player":
 		if body.has_method("add_blood"):
-			body.add_blood(10) # Даем 10 крови (настрой по балансу)
+			body.add_blood(5) # Даем 5
 			queue_free() # Удаляем каплю со сцены

@@ -2,8 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dvhjwcgt6ny5d" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dsr6r302oa1kv" path="res://player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://c3mln3lnfe82b" path="res://enemy.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://bxvuregxgx2dr" path="res://icon.svg" id="2_h2yge"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.07016479, 0, 0, 0.83100003)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.4876262, 0.000510932, 0.00028053008, 1)
 
 [node name="Main" type="Node2D" unique_id=478555290]
 script = ExtResource("1_h2yge")
@@ -13,19 +18,6 @@ position = Vector2(589, 339)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=787731232]
 process_mode = 3
-
-[node name="BloodLabel" type="Label" parent="UI" unique_id=1851208041]
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Enemy" parent="UI" unique_id=560060966 instance=ExtResource("2_0xm2m")]
-position = Vector2(1035, 107)
-
-[node name="Enemy2" parent="UI" unique_id=631063933 instance=ExtResource("2_0xm2m")]
-position = Vector2(91, 73)
-
-[node name="Enemy3" parent="UI" unique_id=1119639893 instance=ExtResource("2_0xm2m")]
-position = Vector2(96, 554)
 
 [node name="GameOverScreen" type="Control" parent="UI" unique_id=1065185398]
 visible = false
@@ -58,7 +50,7 @@ offset_right = 135.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "ПЕРЕСОХ... Нажми R для рестарта"
+text = "ВЫСОХ... Нажми R для рестарта"
 
 [node name="XPBar" type="ProgressBar" parent="UI" unique_id=1661953275]
 anchors_preset = 12
@@ -83,6 +75,8 @@ offset_right = 52.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
 text = "Lv. 1
 "
 
@@ -93,6 +87,8 @@ anchor_right = 1.0
 offset_left = -73.0
 offset_bottom = 23.0
 grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
 text = "УБИТО: 0"
 
 [node name="LevelUpScreen" type="Control" parent="UI" unique_id=306399433]
@@ -208,15 +204,40 @@ offset_bottom = 125.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="TimerLabel" type="Label" parent="UI" unique_id=1899288170]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+
+[node name="HPBar" type="ProgressBar" parent="UI" unique_id=1979600627]
+offset_right = 251.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1bvp3")
+show_percentage = false
+
+[node name="HPText" type="Label" parent="UI/HPBar" unique_id=1251068618]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="SpawnTimer" type="Timer" parent="." unique_id=148135211]
 autostart = true
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=716100285]
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=764967520]
-motion_mirroring = Vector2(1250, 1250)
+motion_mirroring = Vector2(2000, 2000)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=292997387]
-modulate = Color(0.9728264, 0.10560987, 0.15261248, 1)
-scale = Vector2(10, 10)
+[node name="TextureRect" type="TextureRect" parent="ParallaxBackground/ParallaxLayer" unique_id=478455458]
+modulate = Color(0.49705487, 0, 0.091540374, 1)
+offset_right = 2000.0
+offset_bottom = 2000.0
 texture = ExtResource("2_h2yge")
+stretch_mode = 1
